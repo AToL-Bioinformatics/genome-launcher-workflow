@@ -37,18 +37,19 @@ def str_path(*args, **kwargs):
     return str(Path(*args, **kwargs))
 
 
+def check_env_var(env_var_name: str) -> str:
+    env_var_value = os.getenv(env_var_name)
+    if env_var_value is None:
+        raise EnvironmentError(f"Set the {env_var_name} environment variable")
+    return env_var_value
+
+
 def get_webin_user(wildcards):
-    webin_user = os.getenv("WEBIN_USER", None)
-    if not webin_user:
-        raise WorkflowError("Set the WEBIN_USER environment variable")
-    return webin_user
+    return check_env_var("WEBIN_USER")
 
 
 def get_webin_pass(wildcards):
-    webin_pass = os.getenv("WEBIN_PASS", None)
-    if not webin_pass:
-        raise WorkflowError("Set the WEBIN_PASS environment variable")
-    return webin_pass
+    return check_env_var("WEBIN_PASS")
 
 
 def get_webin_credentials(wildcards):
