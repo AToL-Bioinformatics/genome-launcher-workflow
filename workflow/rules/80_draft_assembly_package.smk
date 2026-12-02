@@ -42,7 +42,9 @@ rule post_assembly_package_to_transfer_server:
         .read()
         .strip(),
     shell:
-        "find {input.bpa_package} -maxdepth 1 -type f -exec "
+        "find {input.bpa_package} -maxdepth 1 -type f "
+        "-not -name '.*' "
+        "-exec "
         "curl -kv "
         '--upload-file "{{}}" '
         "--ftp-create-dirs "
