@@ -34,6 +34,7 @@ rule post_assembly_package_to_transfer_server:
         config["containers"]["curl"]
     resources:
         runtime=lambda wildcards, attempt: f"{int(4* attempt)}h",
+        shell_exec="sh",
     params:
         bpatransfer_user=check_env_var("BPATRANSFER_USER"),
         bpatransfer_passwd=check_env_var("BPATRANSFER_PASSWD"),
@@ -68,6 +69,8 @@ rule copy_files_for_dataportal_package:
         str_path(log_dir_base, "copy_files_for_dataportal_package.stats.jsonl")
     container:
         config["containers"]["atol_genome_launcher"]
+    resources:
+        runtime=lambda wildcards, attempt: f"{int(1* attempt)}h",
     script:
         "../scripts/copy_files_for_dataportal_package.py"
 
