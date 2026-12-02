@@ -25,6 +25,10 @@ rule post_assembly_package_to_transfer_server:
                 "post_assembly_package_to_transfer_server.done",
             )
         ),
+    log:
+        str_path(log_dir_base, "post_assembly_package_to_transfer_server.log"),
+    benchmark:
+        str_path(log_dir_base, "post_assembly_package_to_transfer_server.stats.jsonl")
     retries: 2
     container:
         config["containers"]["curl"]
@@ -37,12 +41,13 @@ rule post_assembly_package_to_transfer_server:
         .read()
         .strip(),
     shell:
-        "find {input.bpa_package} -maxdepth 1 -type f -exec bash -c '"
+        "find {input.bpa_package} -maxdepth 1 -type f -exec "
         "curl -kv "
-        "--upload-file {{}} "
+        '--upload-file "{{}}" '
         "--ftp-create-dirs "
-        '"sftp://{params.bpatransfer_user}:{params.bpatransfer_passwd}@bpatransfer.bioplatforms.com/incoming/{params.dp_foldername}/" \''
-        ' \;"'
+        "'sftp://{params.bpatransfer_user}:{params.bpatransfer_passwd}@bpatransfer.bioplatforms.com/incoming/{params.dp_foldername}/' "
+        " \; "
+        "&> {log}"
 
 
 rule copy_files_for_dataportal_package:
