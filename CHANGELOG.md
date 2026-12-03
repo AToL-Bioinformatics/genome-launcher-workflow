@@ -1,6 +1,34 @@
 Changelog
 =========
 
+0.20.0 (2026-12-03)
+-------------------
+
+New
+
+~~~
+- Uploading step for the draft_assembly_package target. For
+  https://github.com/AToL-Bioinformatics/genome-launcher-
+  workflow/issues/41. [Tom Harrop]
+
+Changes
+~~~~~~~
+
+- Launcher bump. [Tom Harrop]
+- Launcher bump. [Tom Harrop]
+
+Fix
+
+~~~
+- Change checksum format. [Tom Harrop]
+- BPA env vars. [Tom Harrop]
+
+Other
+~~~~~
+
+- Merge pull request #69 from AToL-Bioinformatics/package_updates. [Tom
+  Harrop]
+
 0.19.10 (2026-11-24)
 --------------------
 
