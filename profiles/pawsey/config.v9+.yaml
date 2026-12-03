@@ -42,6 +42,8 @@ set-resources:
     partitionFlag: "--partition=highmem"
   pipeline_result_uploader:
     partitionFlag: "--partition=copy"
+  post_assembly_package_to_transfer_server:
+    partitionFlag: "--partition=copy"
   stage_s3_bucket:
     partitionFlag: "--partition=copy"
   submit_assembly_to_ena:
@@ -58,6 +60,8 @@ singularity-args: -B ${PWD},${TMPDIR},/scratch
   --env BPA_APIKEY=${BPA_APIKEY}
   --env BPA_MIRROR_PASSWD=${BPA_MIRROR_PASSWD}
   --env BPA_MIRROR_USER=${BPA_MIRROR_USER}
+  --env BPATRANSFER_PASSWD=${BPATRANSFER_PASSWD}
+  --env BPATRANSFER_USER=${BPATRANSFER_USER}
   --env CANOPY_BASE_URL=${CANOPY_BASE_URL}
   --env CANOPY_PASSWORD=${CANOPY_PASSWORD}
   --env CANOPY_USERNAME=${CANOPY_USERNAME}

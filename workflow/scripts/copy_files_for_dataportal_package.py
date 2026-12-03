@@ -141,7 +141,7 @@ def main():
         for file in files_to_checksum:
             logger.info(f"Calculating checksum for {file}.")
             checksum = md5sum(file)
-            f.write(f"{file.name}    {checksum}\n")
+            f.write(f"{checksum}  {file.name}\n")
 
 
 if __name__ == "__main__":
