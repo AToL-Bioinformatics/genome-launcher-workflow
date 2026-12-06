@@ -96,7 +96,7 @@ rule transfer_raw_reads:
     container:
         config["containers"]["curl"]
     resources:
-        runtime="4h",
+        runtime="1d",
         shell_exec="sh",
     params:
         md5sum_file=generate_md5sum_file,
