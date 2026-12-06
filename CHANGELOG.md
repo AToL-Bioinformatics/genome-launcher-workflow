@@ -1,11 +1,19 @@
 Changelog
 =========
 
+0.20.1 (2026-12-06)
+-------------------
+
+Changes
+
+~~~~~~~
+- Longer runtime for ENA upload. [Tom Harrop]
+
+
 0.20.0 (2026-12-03)
 -------------------
 
 New
-
 ~~~
 - Uploading step for the draft_assembly_package target. For
   https://github.com/AToL-Bioinformatics/genome-launcher-
