@@ -46,6 +46,8 @@ set-resources:
     partitionFlag: "--partition=copy"
   submit_assembly_to_ena:
     runtime: "1h"
+  transfer_raw_reads:
+    partitionFlag: "--partition=copy"
 singularity-args: -B ${PWD},${TMPDIR},/scratch
   -H $(mktemp -d)
   --pwd ${PWD}

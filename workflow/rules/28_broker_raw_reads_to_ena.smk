@@ -111,7 +111,7 @@ rule transfer_raw_reads:
         "&& "
         "curl "
         "--upload-file {input.reads} "
-        "--user {params.webin_credentials} "
+        "--user '{params.webin_credentials}' "
         "-v "
         "--write-out '%{{json}}' "
         "{params.webin_ftp} "
