@@ -1,19 +1,29 @@
 Changelog
 =========
 
-0.20.1 (2026-12-06)
+0.20.2 (2026-12-08)
 -------------------
 
 Changes
 
 ~~~~~~~
-- Longer runtime for ENA upload. [Tom Harrop]
+- Move brokering to worker nodes. DM node concurrency stalls our jobs in
+  the queue. [Tom Harrop]
 
+
+0.20.1 (2026-12-06)
+-------------------
+
+Changes
+~~~~~~~
+
+- Longer runtime for ENA upload. [Tom Harrop]
 
 0.20.0 (2026-12-03)
 -------------------
 
 New
+
 ~~~
 - Uploading step for the draft_assembly_package target. For
   https://github.com/AToL-Bioinformatics/genome-launcher-
