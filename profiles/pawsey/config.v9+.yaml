@@ -32,8 +32,6 @@ rerun-triggers:
   - mtime
 restart-times: 0
 set-resources:
-  broker_runs:
-    partitionFlag: "--partition=copy"
   download_busco_lineage_files:
     partitionFlag: "--partition=copy"
   download_file:
@@ -48,8 +46,6 @@ set-resources:
     partitionFlag: "--partition=copy"
   submit_assembly_to_ena:
     runtime: "1h"
-  transfer_raw_reads:
-    partitionFlag: "--partition=copy"
 singularity-args: -B ${PWD},${TMPDIR},/scratch
   -H $(mktemp -d)
   --pwd ${PWD}
