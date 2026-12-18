@@ -32,8 +32,6 @@ rerun-triggers:
   - mtime
 restart-times: 0
 set-resources:
-  broker_runs:
-    partitionFlag: "--partition=copy"
   download_busco_lineage_files:
     partitionFlag: "--partition=copy"
   download_file:
@@ -42,17 +40,24 @@ set-resources:
     partitionFlag: "--partition=highmem"
   pipeline_result_uploader:
     partitionFlag: "--partition=copy"
+  post_assembly_package_to_transfer_server:
+    partitionFlag: "--partition=copy"
   stage_s3_bucket:
     partitionFlag: "--partition=copy"
-  transfer_raw_reads:
-    partitionFlag: "--partition=copy"
+  submit_assembly_to_ena:
+    runtime: "1h"
 singularity-args: -B ${PWD},${TMPDIR},/scratch
   -H $(mktemp -d)
   --pwd ${PWD}
   --cleanenv --containall --writable-tmpfs
+  --env ARDC_APPID=${ARDC_APPID}
+  --env ARDC_BASE_URL=${ARDC_BASE_URL}
+  --env ARDC_SHARED_SECRET=${ARDC_SHARED_SECRET}
   --env BPA_APIKEY=${BPA_APIKEY}
   --env BPA_MIRROR_PASSWD=${BPA_MIRROR_PASSWD}
   --env BPA_MIRROR_USER=${BPA_MIRROR_USER}
+  --env BPATRANSFER_PASSWD=${BPATRANSFER_PASSWD}
+  --env BPATRANSFER_USER=${BPATRANSFER_USER}
   --env CANOPY_BASE_URL=${CANOPY_BASE_URL}
   --env CANOPY_PASSWORD=${CANOPY_PASSWORD}
   --env CANOPY_USERNAME=${CANOPY_USERNAME}

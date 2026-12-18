@@ -96,7 +96,7 @@ rule transfer_raw_reads:
     container:
         config["containers"]["curl"]
     resources:
-        runtime="4h",
+        runtime="23h",
         shell_exec="sh",
     params:
         md5sum_file=generate_md5sum_file,
@@ -111,7 +111,7 @@ rule transfer_raw_reads:
         "&& "
         "curl "
         "--upload-file {input.reads} "
-        "--user {params.webin_credentials} "
+        "--user '{params.webin_credentials}' "
         "-v "
         "--write-out '%{{json}}' "
         "{params.webin_ftp} "

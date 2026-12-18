@@ -1,6 +1,150 @@
 Changelog
 =========
 
+0.20.3 (2026-12-08)
+-------------------
+
+Changes
+
+~~~~~~~
+- Transfer_raw_reads gets Access denied on worker nodes. [Tom Harrop]
+
+
+0.20.2 (2026-12-08)
+-------------------
+
+Changes
+~~~~~~~
+
+- Move brokering to worker nodes. DM node concurrency stalls our jobs in
+  the queue. [Tom Harrop]
+
+0.20.1 (2026-12-06)
+-------------------
+
+Changes
+
+~~~~~~~
+- Longer runtime for ENA upload. [Tom Harrop]
+
+
+0.20.0 (2026-12-03)
+-------------------
+
+New
+~~~
+- Uploading step for the draft_assembly_package target. For
+  https://github.com/AToL-Bioinformatics/genome-launcher-
+  workflow/issues/41. [Tom Harrop]
+
+Changes
+~~~~~~~
+
+- Launcher bump. [Tom Harrop]
+- Launcher bump. [Tom Harrop]
+
+Fix
+
+~~~
+- Change checksum format. [Tom Harrop]
+- BPA env vars. [Tom Harrop]
+
+Other
+~~~~~
+
+- Merge pull request #69 from AToL-Bioinformatics/package_updates. [Tom
+  Harrop]
+
+0.19.10 (2026-11-24)
+--------------------
+
+Changes
+
+~~~~~~~
+- Bump launcher. [Tom Harrop]
+
+
+0.19.9 (2026-11-23)
+-------------------
+
+Changes
+~~~~~~~
+
+- Add runtime for deposit. [Tom Harrop]
+
+0.19.8 (2026-11-23)
+-------------------
+
+Changes
+
+~~~~~~~
+- Launcher and Webin version bump. [Tom Harrop]
+
+
+0.19.7 (2026-11-18)
+-------------------
+
+Fix
+~~~
+- Temporary workarounds for #65. [Tom Harrop]
+
+
+0.19.6 (2026-11-18)
+-------------------
+
+Fix
+~~~
+- Temporary workarounds for #65. [Tom Harrop]
+
+
+0.19.5 (2026-11-17)
+-------------------
+
+Fix
+~~~
+- Hack in a model path in case Tiberius decides to download. [Tom
+  Harrop]
+
+
+0.19.4 (2026-11-16)
+-------------------
+
+Changes
+~~~~~~~
+
+- Pawsey module change. [Tom Harrop]
+
+0.19.3 (2026-11-13)
+-------------------
+
+Changes
+
+~~~~~~~
+- Check if file exists before calling checksum. [Tom Harrop]
+
+
+0.19.2 (2026-11-12)
+-------------------
+
+New
+~~~
+- Add env vars for ARDS handles. [Tom Harrop]
+
+Changes
+~~~~~~~
+
+- Bump launcher. [Tom Harrop]
+
+0.19.1 (2026-11-12)
+-------------------
+
+- Merge pull request #57 from AToL-Bioinformatics/ignore_juicer. [Tom
+  Harrop]
+
+  Ignore JUICERTOOLS_PRE
+- Update pawsey.config. [Tom Harrop]
+- Ignore JUICERTOOLS_PRE. [Tom Harrop]
+
 0.19.0 (2026-10-20)
 -------------------
 
