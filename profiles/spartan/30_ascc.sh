@@ -38,7 +38,7 @@ PIPELINE_PARAMS=(
         "--busco_lineages_folder" "$(readlink -f resources/staging/busco)"
         "--diamond_uniprot_database_path" "$(readlink -f resources/staging/diamond_uniprot_database/reference_proteomes.dmnd)"
         "--nt_database_path" "$(readlink -f resources/staging/nt_database)"
-        "-profile" "apptainer,spartan,ascc"
+        "-profile" "singularity,spartan,ascc"
         "-params-file" "config/ascc.yaml"
         "-r" "${PIPELINE_VERSION}"
         "-c" "profiles/spartan/spartan.config"

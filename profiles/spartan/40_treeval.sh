@@ -32,7 +32,7 @@ PIPELINE_PARAMS=(
         "--mode" "RAPID_TOL"
         "--run_hires"
         "--split_telomere"
-        "-profile" "apptainer,spartan,treeval"
+        "-profile" "singularity,spartan,treeval"
         "-r" "${PIPELINE_VERSION}"
         "-c" "profiles/spartan/spartan.config"
 )

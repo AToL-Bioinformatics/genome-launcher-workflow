@@ -39,7 +39,7 @@ PIPELINE_PARAMS=(
         "--assembly_specs" "config/genomeassembly.spec.yaml"
         "--busco_lineage_directory" "$(readlink -f resources/staging/busco)"
         "--outdir" "results/${PIPELINE}/${SAMPLE_ID}"
-        "-profile" "apptainer,spartan,genomeassembly"
+        "-profile" "singularity,spartan,genomeassembly"
         "-r" "${PIPELINE_VERSION}"
         "-c" "profiles/spartan/spartan.config"
 )
